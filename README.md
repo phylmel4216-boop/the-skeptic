@@ -81,7 +81,7 @@ Android apps cannot ship compilers, so The Skeptic hands code to Termux:
 Code is sent as base64 to `~/.skeptic/run/` inside Termux and executed there; stdout/stderr come back into the OUTPUT panel. Swift has no Termux toolchain, so it is highlighted and linted only.
 
 ## AI assistant setup
-Settings ⚙️ (sidebar) → choose provider, paste your API key, optionally set a model. Defaults: Claude `claude-sonnet-5-5`, Gemini `gemini-2.5-flash`, OpenAI-compatible `gpt-4o-mini` (+ base URL). Requests go from the app straight to the provider over HTTPS; the key is kept in the app's local storage on your device.
+Settings ⚙️ (sidebar) → choose provider, paste your API key, optionally set a model. Defaults: Claude `claude-sonnet-5-5`, Gemini `gemini-3.5-flash-lite`, OpenAI-compatible `gpt-4o-mini` (+ base URL). Requests go from the app straight to the provider over HTTPS; the key is kept in the app's local storage on your device.
 
 ## Security notes
 - All file operations are confined to the app's private `workspace/` folder (path-escape protected).

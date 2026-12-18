@@ -21,7 +21,7 @@
     'Always return complete, runnable code in fenced blocks tagged with the language. When fixing a bug, name the root cause in one or two sentences before the fix. ' +
     'When the user shares an active file, treat it as the file they are editing.';
 
-  const DEFAULTS = { claude: 'claude-sonnet-5-5', gemini: 'gemini-2.5-flash', openai: 'gpt-4o-mini' };
+  const DEFAULTS = { claude: 'claude-sonnet-5-5', gemini: 'gemini-3.5-flash-lite', openai: 'gpt-4o-mini' };
 
   async function call(messages) {
     const c = A().cfg, key = (c.apiKey || '').trim(), prov = c.provider, model = (c.model || '').trim() || DEFAULTS[prov];
