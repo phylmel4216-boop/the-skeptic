@@ -1,0 +1,8 @@
+<resources>
+    <color name="bg">#1E1E1E</color>
+    <style name="Theme.Skeptic" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:statusBarColor">@color/bg</item>
+        <item name="android:navigationBarColor">#007ACC</item>
+    </style>
+</resources>

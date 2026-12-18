@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#1e1e1e">
+<title>The Skeptic</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="titlebar">
+    <button id="btnMenu" class="ib" aria-label="Explorer">☰</button>
+    <div class="brand"><span class="logo">◈</span><span>The Skeptic</span></div>
+    <div class="spacer"></div>
+    <button id="btnUndo" class="ib" aria-label="Undo">↶</button>
+    <button id="btnRedo" class="ib" aria-label="Redo">↷</button>
+    <button id="btnRun" class="ib run" aria-label="Run">▶</button>
+    <button id="btnAI" class="ib ai" aria-label="AI assistant">✦</button>
+    <button id="btnMore" class="ib" aria-label="More">⋮</button>
+  </header>
+
+  <div id="tabs"></div>
+  <div id="banner" hidden></div>
+
+  <main id="main">
+    <div id="welcome">
+      <div class="wlogo">◈</div>
+      <h1>The Skeptic</h1>
+      <p>Mobile IDE · 19 languages · AI assistant</p>
+      <div class="wbtns">
+        <button id="wNewFile">＋ New file</button>
+        <button id="wNewProj">＋ New project</button>
+        <button id="wExplorer">📁 Explorer</button>
+        <button id="wAI">✦ Ask AI</button>
+      </div>
+      <p class="hint">Tip: type <code>help</code> in the terminal below.</p>
+    </div>
+    <div id="editor" hidden>
+      <div id="stack">
+        <div id="gutter"></div>
+        <div id="codewrap">
+          <div id="curline"></div>
+          <div id="elines"></div>
+          <pre id="hl" aria-hidden="true"></pre>
+          <textarea id="ta" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="Code editor"></textarea>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="keys" hidden>
+    <div id="sugg"></div>
+    <div id="keyrow"></div>
+  </div>
+
+  <section id="panel">
+    <div id="panelbar">
+      <button data-p="terminal" class="on">TERMINAL</button>
+      <button data-p="output">OUTPUT</button>
+      <button data-p="problems">PROBLEMS <b id="pcount"></b></button>
+      <span class="spacer"></span>
+      <button id="pClear" aria-label="Clear">⌫</button>
+      <button id="pSize" aria-label="Resize">⤢</button>
+      <button id="pClose" aria-label="Close panel">✕</button>
+    </div>
+    <div id="pbody">
+      <div id="p-terminal" class="pp">
+        <div id="termout"></div>
+        <div id="termline">
+          <span id="prompt"></span>
+          <input id="terminp" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="send" aria-label="Terminal input">
+          <button id="hUp" aria-label="Previous command">▲</button>
+          <button id="hDn" aria-label="Next command">▼</button>
+        </div>
+      </div>
+      <div id="p-output" class="pp mono" hidden></div>
+      <div id="p-problems" class="pp" hidden></div>
+    </div>
+  </section>
+
+  <footer id="status">
+    <button id="stBranch">⎇ main</button>
+    <button id="stProblems">⊗ 0 &nbsp;⚠ 0</button>
+    <span class="spacer"></span>
+    <button id="stPanel">▭</button>
+    <button id="stPos">Ln 1, Col 1</button>
+    <button id="stTab">Spaces: 4</button>
+    <button id="stLang">Plain</button>
+    <button id="stTermux">Termux ○</button>
+  </footer>
+</div>
+
+<div id="scrim"></div>
+
+<aside id="sidebar">
+  <nav id="sbtabs">
+    <button data-s="explorer" class="on">📁</button>
+    <button data-s="search">🔍</button>
+    <button data-s="settings">⚙️</button>
+    <span class="spacer"></span>
+    <button id="sbClose">✕</button>
+  </nav>
+  <div id="s-explorer" class="sp">
+    <div class="sph">
+      <span>EXPLORER</span><span class="spacer"></span>
+      <button id="exProj" title="New project">📦+</button>
+      <button id="exFile" title="New file">📄+</button>
+      <button id="exDir" title="New folder">📁+</button>
+      <button id="exImport" title="Import file">⤓</button>
+      <button id="exRefresh" title="Refresh">⟳</button>
+    </div>
+    <div id="tree"></div>
+  </div>
+  <div id="s-search" class="sp" hidden>
+    <div class="sph"><span>SEARCH</span></div>
+    <div class="sbody">
+      <input id="searchq" placeholder="Search in all files" autocapitalize="off" autocomplete="off" spellcheck="false">
+      <div id="searchres"></div>
+    </div>
+  </div>
+  <div id="s-settings" class="sp" hidden>
+    <div class="sph"><span>SETTINGS</span></div>
+    <div class="sbody form">
+      <label>Theme
+        <select id="cfgTheme"><option value="dark">Dark+ (VS Code)</option><option value="monokai">One Monokai</option></select>
+      </label>
+      <label>Font size <input id="cfgFont" type="number" min="10" max="22"></label>
+      <label>Tab size <input id="cfgTab" type="number" min="2" max="8"></label>
+      <h4>AI assistant</h4>
+      <label>Provider
+        <select id="cfgProv"><option value="claude">Claude (Anthropic)</option><option value="gemini">Gemini (Google)</option><option value="openai">OpenAI-compatible</option></select>
+      </label>
+      <label>API key <input id="cfgKey" type="password" autocomplete="off" placeholder="stored only on this device"></label>
+      <label>Model (optional) <input id="cfgModel" placeholder="provider default"></label>
+      <label>Base URL (OpenAI-compatible) <input id="cfgBase" placeholder="https://api.openai.com/v1"></label>
+      <p class="hint">Your key never leaves this phone except in requests to the provider you chose.</p>
+    </div>
+  </div>
+</aside>
+
+<aside id="aipanel">
+  <div class="aih"><b>✦ Skeptic AI</b><span class="spacer"></span><button id="aiClear" aria-label="Clear chat">🗑</button><button id="aiClose" aria-label="Close">✕</button></div>
+  <div id="aimsgs"></div>
+  <div id="aichips">
+    <button data-q="Explain what this file does.">Explain</button>
+    <button data-q="Find and fix all bugs and linter problems in this file. Return the full corrected file.">Fix errors</button>
+    <button data-q="Refactor this file for readability and performance. Return the full file.">Refactor</button>
+    <button data-q="Add concise comments and docstrings. Return the full file.">Comment</button>
+    <button data-q="Write unit tests for this code.">Tests</button>
+  </div>
+  <div class="aiin"><textarea id="aiinput" rows="1" placeholder="Ask about your code…"></textarea><button id="aiSend" aria-label="Send">➤</button></div>
+</aside>
+
+<div id="preview" hidden>
+  <div class="ph"><b id="pvTitle"></b><span class="spacer"></span><button id="pvClose" aria-label="Close preview">✕</button></div>
+  <div id="pvBody"></div>
+</div>
+
+<div id="modal" hidden><div id="modalbox"></div></div>
+<div id="toast"></div>
+
+<script src="js/languages.js"></script>
+<script src="js/highlight.js"></script>
+<script src="js/lint.js"></script>
+<script src="js/fs.js"></script>
+<script src="js/runner.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
